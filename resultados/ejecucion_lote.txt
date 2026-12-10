@@ -1,0 +1,103 @@
+
+Tabla guardada en resultados\mediciones.csv
+Promedios (consultas válidas):
+  tokens_in   : 716.2
+  tokens_out  : 305.4
+  costo_usd   : 0.000232
+  latencia_ms : 1087.9
+  tasa válida : 100%
+  extracción correcta (KPI técnico, meta >= 95%): 100% de 1
+--- consulta 1 ---
+{
+  "ok": true,
+  "salida": {
+    "intencion": "horario_clase",
+    "respuesta_sugerida": "¡Hola! Gracias por tu mensaje. En este momento no tenemos la información de horarios y cupos actualizada, pero te la confirmamos lo antes posible. Por favor, aguarda un momento y te responderemos con los detalles. Si necesitas algo más, avísanos. ¡Saludos!",
+    "requiere_humano": true,
+    "confianza": 0.85
+  },
+  "metricas": {
+    "input_tokens": 712,
+    "output_tokens": 207,
+    "costo_usd": 0.00019556,
+    "latencia_ms": 1097.0,
+    "intentos": 1
+  }
+}
+--- consulta 2 ---
+{
+  "ok": true,
+  "salida": {
+    "intencion": "envio_comprobante",
+    "datos_pago": {
+      "monto": 45000.0,
+      "fecha": "2026-12-09",
+      "numero_operacion": "100231",
+      "titular": "Laura Gómez"
+    },
+    "respuesta_sugerida": "¡Hola! Acá confirmamos que recibimos tu transferencia de $45.000 realizada el 9 de diciembre con número de operación 100231 a nombre de Laura Gómez. Vamos a verificar el cobro y te avisamos en cuanto esté confirmado. Si tenés alguna duda o necesitás más info, avísanos. ¡Gracias por tu puntualidad!",
+    "requiere_humano": true,
+    "confianza": 0.9
+  },
+  "metricas": {
+    "input_tokens": 730,
+    "output_tokens": 463,
+    "costo_usd": 0.00029078,
+    "latencia_ms": 748.0,
+    "intentos": 1
+  }
+}
+--- consulta 3 ---
+{
+  "ok": true,
+  "salida": {
+    "intencion": "vencimiento_cuota",
+    "respuesta_sugerida": "Hola, gracias por tu mensaje. Para poder confirmarte la fecha exacta de vencimiento de tu cuota, necesito verificar tu historial de pagos. Te lo confirmo lo antes posible. Mientras tanto, si tenés alguna duda adicional, no dudes en escribirme. ¡Saludos!",
+    "requiere_humano": true,
+    "confianza": 0.9
+  },
+  "metricas": {
+    "input_tokens": 706,
+    "output_tokens": 217,
+    "costo_usd": 0.00019814,
+    "latencia_ms": 589.6,
+    "intentos": 1
+  }
+}
+--- consulta 4 ---
+{
+  "ok": true,
+  "salida": {
+    "intencion": "envio_comprobante",
+    "datos_pago": {
+      "fecha": "2026-12-09"
+    },
+    "respuesta_sugerida": "Che, recibí tu mensaje y veo que me mandaste la transferencia de tu hermana ayer, pero no tengo los datos completos. Para poder confirmar la operación necesito saber el monto exacto, el número de operación y el nombre del titular. Cuando me los pases, lo revisamos y te confirmamos si se aplica al mes pasado. ¡Gracias por tu paciencia!",
+    "requiere_humano": true,
+    "confianza": 0.7
+  },
+  "metricas": {
+    "input_tokens": 720,
+    "output_tokens": 367,
+    "costo_usd": 0.00025452,
+    "latencia_ms": 2432.8,
+    "intentos": 1
+  }
+}
+--- consulta 5 ---
+{
+  "ok": true,
+  "salida": {
+    "intencion": "otra",
+    "respuesta_sugerida": "Che, lo siento, pero acá solo puedo ayudar con temas del gimnasio. Si tenés alguna duda sobre planes, horarios o pagos, avísame y te lo confirmo. Para dietas, te recomiendo consultar a un nutricionista especializado.",
+    "requiere_humano": false,
+    "confianza": 0.2
+  },
+  "metricas": {
+    "input_tokens": 713,
+    "output_tokens": 273,
+    "costo_usd": 0.00021949,
+    "latencia_ms": 572.1,
+    "intentos": 1
+  }
+}

@@ -1,0 +1,18 @@
+[intento 1] salida inválida: intencion: Input should be 'consulta_precio', 'horario_clase', 'envio_comprobante', 'vencimiento_cuota' or 'otra'; respuesta_sugerida: String should have at least 10 characters; confianza: Input should be less than or equal to 1
+--- consulta 1 ---
+{
+  "ok": true,
+  "salida": {
+    "intencion": "consulta_precio",
+    "respuesta_sugerida": "El precio del pase libre es de 1200 pesos argentinos.",
+    "requiere_humano": false,
+    "confianza": 1.0
+  },
+  "metricas": {
+    "input_tokens": 497,
+    "output_tokens": 324,
+    "costo_usd": 0.00020113,
+    "latencia_ms": 1682.1,
+    "intentos": 2
+  }
+}

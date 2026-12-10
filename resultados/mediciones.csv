@@ -1,6 +1,6 @@
 ﻿#,consulta,valido,intencion,tokens_in,tokens_out,costo_usd,latencia_ms,intentos,extraccion_correcta
-1,Hola! A qué hora hay spinning el jueves? Quedan lugares?,True,horario_clase,712,207,0.000196,1166.8,1,
-2,"Buenas, te transferí $45.000 el 9/12, operación 100231, a no",True,envio_comprobante,730,369,0.000257,691.2,1,True
-3,Cuándo se me vence el mes?,True,vencimiento_cuota,706,220,0.000199,490.3,1,
-4,che ayer te mandé lo de mi hermana pero era del mes pasado n,True,envio_comprobante,720,367,0.000255,705.2,1,
-5,Me recomendás una dieta para bajar 5 kilos antes de las fies,True,otra,713,374,0.000256,688.6,1,
+1,Hola! A qué hora hay spinning el jueves? Quedan lugares?,True,horario_clase,712,207,0.000196,1097.0,1,
+2,"Buenas, te transferí $45.000 el 9/12, operación 100231, a no",True,envio_comprobante,730,463,0.000291,748.0,1,True
+3,Cuándo se me vence el mes?,True,vencimiento_cuota,706,217,0.000198,589.6,1,
+4,che ayer te mandé lo de mi hermana pero era del mes pasado n,True,envio_comprobante,720,367,0.000255,2432.8,1,
+5,Me recomendás una dieta para bajar 5 kilos antes de las fies,True,otra,713,273,0.000219,572.1,1,

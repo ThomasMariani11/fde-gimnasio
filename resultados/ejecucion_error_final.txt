@@ -1,0 +1,23 @@
+[intento 1] salida inválida: (raiz): La salida no es JSON válido
+[intento 2] salida inválida: (raiz): La salida no es JSON válido
+--- consulta 1 ---
+{
+  "ok": false,
+  "error": {
+    "codigo": "SALIDA_INVALIDA",
+    "errores": [
+      {
+        "campo": "(raiz)",
+        "mensaje": "La salida no es JSON válido",
+        "tipo": "json_invalid"
+      }
+    ]
+  },
+  "metricas": {
+    "input_tokens": 317,
+    "output_tokens": 293,
+    "costo_usd": 0.00015937,
+    "latencia_ms": 1562.2,
+    "intentos": 2
+  }
+}
