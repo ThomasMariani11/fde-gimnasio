@@ -184,6 +184,9 @@ def procesar(mensaje: str, telefono: str) -> Resultado:
             "errores": [x.model_dump() for x in errores_de_validacion(e)],
         })
 
+    if not os.getenv("GROQ_API_KEY"):
+        return _error_api("SIN_CLAVE", "Falta GROQ_API_KEY: copiá .env.example como .env y completá la clave.")
+
     system = RUTA_PROMPT.read_text(encoding="utf-8")
     payload = {**entrada.model_dump(), "fecha_hoy": date.today().isoformat()}
     mensajes = [{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
@@ -203,6 +206,8 @@ def procesar(mensaje: str, telefono: str) -> Resultado:
             return _error_api(f"HTTP_{e.status_code}", str(e))
         except groq.APIError as e:
             return _error_api("ERROR_API", str(e))
+        except groq.GroqError as e:  # p. ej. el cliente no se pudo crear
+            return _error_api("ERROR_CLIENTE", str(e))
 
         total_in += uso["input_tokens"]
         total_out += uso["output_tokens"]
