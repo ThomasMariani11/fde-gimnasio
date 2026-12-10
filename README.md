@@ -47,6 +47,7 @@ fde-gimnasio/
    ```powershell
    python src/motor.py --lote consultas.json --csv resultados/mediciones.csv
    ```
+   Con `--tabla` se muestra una tabla compacta en lugar del JSON de cada consulta.
 
 ## Contrato de datos
 

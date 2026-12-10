@@ -277,6 +277,8 @@ def _cli() -> None:
     ap.add_argument("--lote", help="JSON con una lista de {mensaje, telefono, esperado_pago?}")
     ap.add_argument("--csv", help="Ruta del CSV donde guardar la tabla de medición")
     ap.add_argument("--prompt", help="Ruta a otro archivo de prompt (para probar errores)")
+    ap.add_argument("--tabla", action="store_true",
+                    help="En vez del JSON de cada consulta, muestra una tabla compacta")
     args = ap.parse_args()
 
     global RUTA_PROMPT
@@ -293,8 +295,9 @@ def _cli() -> None:
     filas = []
     for i, it in enumerate(items, 1):
         r = procesar(it["mensaje"], it.get("telefono", args.telefono))
-        print(f"--- consulta {i} ---")
-        print(r.model_dump_json(indent=2, exclude_none=True))
+        if not args.tabla:
+            print(f"--- consulta {i} ---")
+            print(r.model_dump_json(indent=2, exclude_none=True))
         m = r.metricas
         ext = extraccion_correcta(r.salida, it.get("esperado_pago"))
         filas.append({
@@ -310,8 +313,23 @@ def _cli() -> None:
             "extraccion_correcta": "" if ext is None else ext,
         })
 
+    if args.tabla:
+        _imprimir_tabla(filas)
+    sys.stdout.flush()  # que la salida normal aparezca antes que el resumen (stderr)
     if args.csv and filas:
         _guardar_csv(Path(args.csv), filas)
+
+
+def _imprimir_tabla(filas: list[dict]) -> None:
+    """Tabla compacta para leer (o capturar) en la terminal."""
+    print(f"{'#':>2}  {'Consulta':<42} {'Valido':<6} {'Intencion':<18} "
+          f"{'Tok in/out':>10} {'Costo USD':>10} {'Lat. ms':>8}")
+    print("-" * 104)
+    for f in filas:
+        consulta = f["consulta"] if len(f["consulta"]) <= 42 else f["consulta"][:41] + "…"
+        print(f"{f['#']:>2}  {consulta:<42} {('Si' if f['valido'] else 'No'):<6} "
+              f"{str(f['intencion']):<18} {str(f['tokens_in']) + '/' + str(f['tokens_out']):>10} "
+              f"{f['costo_usd']:>10} {f['latencia_ms']:>8}")
 
 
 def _guardar_csv(ruta: Path, filas: list[dict]) -> None:
