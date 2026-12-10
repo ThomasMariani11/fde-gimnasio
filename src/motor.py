@@ -141,7 +141,7 @@ def costo_usd(input_tokens: int, output_tokens: int) -> float | None:
     p_out = os.getenv("PRECIO_OUTPUT_USD_POR_MTOK")
     if not p_in or not p_out:
         return None
-    return (input_tokens * float(p_in) + output_tokens * float(p_out)) / 1_000_000
+    return round((input_tokens * float(p_in) + output_tokens * float(p_out)) / 1_000_000, 8)
 
 
 _cliente: groq.Groq | None = None
