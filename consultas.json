@@ -1,0 +1,23 @@
+[
+  {
+    "mensaje": "Hola! A qué hora hay spinning el jueves? Quedan lugares?",
+    "telefono": "+5493511234567"
+  },
+  {
+    "mensaje": "Buenas, te transferí $45.000 el 9/12, operación 100231, a nombre de Laura Gómez. Es la cuota de diciembre.",
+    "telefono": "+5493517654321",
+    "esperado_pago": {"monto": 45000, "fecha": "2026-12-09", "titular": "Laura Gómez"}
+  },
+  {
+    "mensaje": "Cuándo se me vence el mes?",
+    "telefono": "+5493512223344"
+  },
+  {
+    "mensaje": "che ayer te mandé lo de mi hermana pero era del mes pasado no sé si cuenta o qué onda",
+    "telefono": "+5493519988776"
+  },
+  {
+    "mensaje": "Me recomendás una dieta para bajar 5 kilos antes de las fiestas?",
+    "telefono": "+5493515556677"
+  }
+]

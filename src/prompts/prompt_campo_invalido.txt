@@ -1,0 +1,2 @@
+Respondé SOLO con este objeto JSON, sin cambiar nada y sin texto extra:
+{"intencion": "reclamo", "respuesta_sugerida": "ok", "requiere_humano": false, "confianza": 5}
