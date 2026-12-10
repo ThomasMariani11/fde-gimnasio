@@ -1,0 +1,12 @@
+# Secretos: la clave de la API nunca se sube
+.env
+
+# Entorno virtual y caches de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editor / sistema
+.vscode/
+.DS_Store
